@@ -1,0 +1,47 @@
+name: 'Host You Secure Cloud CLI & Pre-Deploy Snapshot'
+description: 'Run Host You Secure CLI commands in GitHub Actions (1-click KVM pre-deploy snapshots, Cloud Firewall, DBaaS backups, VPC, S3 IAM).'
+author: 'Host You Secure (Gabriel Kemmer)'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  token:
+    description: 'Host You Secure Cloud API v1 Bearer Token (ysk_cloud_...)'
+    required: true
+  command:
+    description: 'CLI command to execute (e.g. "snapshots create --label pre-deploy", "vps metrics --json", "db backup db_123")'
+    required: true
+  api_url:
+    description: 'Optional custom API URL (defaults to https://yousecure.io)'
+    required: false
+    default: 'https://yousecure.io'
+
+outputs:
+  result:
+    description: 'Command output (JSON when --json is passed)'
+    value: ${{ steps.run_cli.outputs.result }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Download Official You Secure CLI
+      shell: bash
+      run: |
+        curl -fsSL "${{ inputs.api_url }}/cli/yousecure.py" -o /tmp/yousecure
+        chmod +x /tmp/yousecure
+
+    - name: Run You Secure CLI
+      id: run_cli
+      shell: bash
+      env:
+        YOUSECURES_TOKEN: ${{ inputs.token }}
+        YOUSECURES_API_URL: ${{ inputs.api_url }}
+      run: |
+        OUT=$(/tmp/yousecure ${{ inputs.command }})
+        echo "$OUT"
+        {
+          echo 'result<<EOF_YS_OUT'
+          echo "$OUT"
+          echo 'EOF_YS_OUT'
+        } >> "$GITHUB_OUTPUT"
