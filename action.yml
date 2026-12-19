@@ -1,5 +1,5 @@
 name: 'Host You Secure Cloud CLI & Pre-Deploy Snapshot'
-description: 'Run Host You Secure CLI commands in GitHub Actions (1-click KVM pre-deploy snapshots, Cloud Firewall, DBaaS backups, VPC, S3 IAM).'
+description: 'Run Host You Secure CLI in GitHub Actions (1-click KVM snapshots, Cloud Firewall, DBaaS backups, VPC, S3 IAM).'
 author: 'Host You Secure (Gabriel Kemmer)'
 branding:
   icon: 'shield'
