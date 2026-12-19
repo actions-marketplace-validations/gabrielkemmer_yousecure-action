@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yousecure-cli"
+version = "1.0.0"
+description = "Official Host You Secure Cloud CLI (VPS, Snapshots, Cloud Firewall, Managed DBaaS, Private VPC, S3 IAM)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Host You Secure (Gabriel Kemmer)", email = "contact@yousecure.io"}]
+keywords = ["yousecure", "cloud", "vps", "brazil", "dbaas", "vpc", "s3", "cli", "devops"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Environment :: Console"
+]
+
+[project.urls]
+Homepage = "https://yousecure.io"
+Documentation = "https://yousecure.io/docs/cli"
+Repository = "https://github.com/gabrielkemmer/yousecure-cli"
+
+[project.scripts]
+yousecure = "yousecure_cli.cli:main"
